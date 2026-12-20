@@ -824,6 +824,17 @@ public class AiliaLLM
     public static extern int ailiaLLMGetQNNModelName(ref IntPtr model_name);
     /**
     * \~japanese
+    * @brief デバイスの NPU モデル識別名（例: "sm8475"、"mt6991"）を取得します。
+    * @param model_name ライブラリが所有する文字列へのポインタ。解放しないでください。
+    *
+    * \~english
+    * @brief Gets the device's QNN or Neuron model identifier.
+    * @param model_name Pointer to a library-owned string; do not free it.
+    */
+    [DllImport(LIBRARY_NAME)]
+    public static extern int ailiaLLMGetModelName(ref IntPtr model_name);
+    /**
+    * \~japanese
     * @brief モデルのエラー詳細をUTF-8文字列で取得します。返された文字列は解放しないでください。
     * @param llm LLMオブジェクトポインタ
     * @return ライブラリが所有するUTF-8文字列へのポインタ

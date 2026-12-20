@@ -121,6 +121,21 @@ public class AiliaLLMModel : IDisposable
 		return Marshal.PtrToStringAnsi(name);
 	}
 
+	/**
+	 * \~japanese
+	 * @brief モデルを開かずに QNN または Neuron のデバイス識別名を取得します。
+	 * \~english
+	 * @brief Gets the device's QNN or Neuron model identifier without opening a model.
+	 */
+	public static string GetModelName() {
+		IntPtr name = IntPtr.Zero;
+		int status = AiliaLLM.ailiaLLMGetModelName(ref name);
+		if (status != AiliaLLM.AILIA_LLM_STATUS_SUCCESS || name == IntPtr.Zero) {
+			throw new InvalidOperationException("Failed to get model name. Status: " + status);
+		}
+		return Marshal.PtrToStringAnsi(name);
+	}
+
 	// instance
 	IntPtr net = IntPtr.Zero;
 	/**
