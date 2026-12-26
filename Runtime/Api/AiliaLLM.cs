@@ -757,6 +757,27 @@ public class AiliaLLM
     [DllImport(LIBRARY_NAME)]
     public static extern int ailiaLLMSetNumThreads(IntPtr llm, uint n_threads);
 
+    public const uint AILIA_LLM_MEMORY_MODE_DEFAULT = 0;
+    public const uint AILIA_LLM_MEMORY_MODE_LOW = 1;
+
+    /**
+    * \~japanese
+    * @brief メモリモードを設定します。
+    * @param llm LLMインスタンス
+    * @param mode AILIA_LLM_MEMORY_MODE_DEFAULT（既定）または AILIA_LLM_MEMORY_MODE_LOW
+    * @return 成功時はAILIA_LLM_STATUS_SUCCESS。モデルを開いた後はAILIA_LLM_STATUS_INVALID_STATE。
+    * @details ailiaLLMCreate の後、ailiaLLMOpenModelFile の前に呼び出してください。
+    *
+    * \~english
+    * @brief Sets the memory mode.
+    * @param llm LLM instance
+    * @param mode AILIA_LLM_MEMORY_MODE_DEFAULT (default) or AILIA_LLM_MEMORY_MODE_LOW
+    * @return AILIA_LLM_STATUS_SUCCESS on success, or AILIA_LLM_STATUS_INVALID_STATE after opening.
+    * @details Call this method after ailiaLLMCreate and before ailiaLLMOpenModelFile.
+    */
+    [DllImport(LIBRARY_NAME)]
+    public static extern int ailiaLLMSetMemoryMode(IntPtr llm, uint mode);
+
     /**
     * \~japanese
     * @brief QNNの省メモリGraphSwitchingを設定します。既定値は無効です。

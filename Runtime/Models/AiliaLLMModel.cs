@@ -216,6 +216,30 @@ public class AiliaLLMModel : IDisposable
 
 	/**
 	 * \~japanese
+	 * @brief メモリモードを設定します。
+	 * @param mode AILIA_LLM_MEMORY_MODE_DEFAULT（既定）または AILIA_LLM_MEMORY_MODE_LOW
+	 * @details Create の後、Open の前に呼び出してください。
+	 * LOW は GGUF 本体と MTP アシスタントの CPU 重みの再配置を無効にします。
+	 * 推論速度や生成結果が変わる場合があります。
+	 * @return 成功した場合はtrue、失敗した場合はfalse。
+	 *
+	 * \~english
+	 * @brief Sets the memory mode.
+	 * @param mode AILIA_LLM_MEMORY_MODE_DEFAULT (default) or AILIA_LLM_MEMORY_MODE_LOW
+	 * @details Call this method after Create and before Open.
+	 * LOW disables CPU weight repacking for the GGUF target and MTP assistant.
+	 * Speed and generated tokens may change.
+	 * @return True on success, or false on failure.
+	 */
+	public bool SetMemoryMode(uint mode){
+		if (net == IntPtr.Zero){
+			return false;
+		}
+		return AiliaLLM.ailiaLLMSetMemoryMode(net, mode) == AiliaLLM.AILIA_LLM_STATUS_SUCCESS;
+	}
+
+	/**
+	 * \~japanese
 	 * @brief Create後、Openの前にQNNのGraphSwitchingを設定します。既定値は無効です。
 	 * @param enable 有効にする場合はtrue。
 	 * @return 成功した場合はtrue。QNN非対応環境で有効化した場合やOpen後はfalse。
